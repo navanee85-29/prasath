@@ -1,0 +1,1588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasty Bites | Premium Food Restaurant</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --orange: #f4511e;
+    --dark: #202020;
+    --cream: #fff8f0;
+    --gold: #ffb703;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+button { cursor: pointer; }
+a { text-decoration: none; }
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+section { scroll-margin-top: 85px; }
+
+/* NAVBAR */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 3px 20px #0001;
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--orange);
+}
+
+.logo span { color: var(--dark); }
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover { color: var(--orange); }
+
+.nav-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.cart-button {
+    border: 0;
+    background: var(--orange);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.cart-button span {
+    background: white;
+    color: var(--orange);
+    border-radius: 50%;
+    padding: 2px 7px;
+    margin-left: 5px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 26px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 720px;
+    padding-top: 100px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(110deg,#fff0df,#ffe0bd);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    animation: slideLeft 1s ease;
+}
+
+.tag {
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,5.5vw,70px);
+    line-height: 1.18;
+    margin: 18px 0;
+}
+
+.hero h1 span { color: var(--orange); }
+
+.hero p {
+    color: #666;
+    line-height: 1.9;
+    max-width: 500px;
+    margin-bottom: 28px;
+}
+
+.primary-btn {
+    border: 0;
+    background: var(--orange);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+    box-shadow: 0 8px 20px #f4511e40;
+}
+
+.primary-btn:hover {
+    background: #c7350c;
+    transform: translateY(-5px);
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--orange);
+    border: 1px solid var(--orange);
+    padding: 14px 25px;
+    border-radius: 30px;
+    margin-left: 10px;
+    font-weight: 600;
+}
+
+.hero-image {
+    position: relative;
+    animation: zoomIn 1.3s ease;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 50% 45% 45% 45%;
+    box-shadow: 0 20px 50px #0002;
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating {
+    position: absolute;
+    font-size: 50px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.f1 { top: 5%; left: -5%; }
+.f2 { bottom: 5%; right: -5%; animation-delay: 1s; }
+.f3 { top: 10%; right: 0; animation-delay: .5s; }
+
+/* FEATURES */
+
+.features {
+    padding: 55px 0;
+    background: white;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.feature {
+    text-align: center;
+    padding: 20px 10px;
+    transition: .3s;
+}
+
+.feature:hover { transform: translateY(-8px); }
+
+.feature-icon { font-size: 38px; }
+
+.feature h3 { margin: 10px 0 5px; }
+.feature p { color: #777; font-size: 13px; }
+
+/* COMMON SECTION */
+
+.section {
+    padding: 90px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title small {
+    color: var(--orange);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: clamp(28px,4vw,42px);
+    margin-top: 10px;
+}
+
+.section-title p {
+    color: #777;
+    margin-top: 10px;
+}
+
+/* CATEGORY */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.category {
+    background: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0001;
+    transition: .4s;
+    cursor: pointer;
+}
+
+.category:hover {
+    transform: translateY(-10px);
+    background: #fff0e7;
+}
+
+.category .emoji { font-size: 50px; }
+.category h3 { margin-top: 12px; }
+
+/* MENU */
+
+.menu-section { background: #fff1e6; }
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 10px 23px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--orange);
+    color: white;
+    border-color: var(--orange);
+}
+
+.search-box {
+    display: block;
+    width: min(450px,100%);
+    padding: 14px 20px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    margin: 0 auto 35px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box:focus { border-color: var(--orange); }
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0001;
+    transition: .4s;
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.food-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.food-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px #0002;
+}
+
+.food-img {
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+}
+
+.food-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.food-card:hover .food-img img { transform: scale(1.1); }
+
+.food-info { padding: 17px; }
+
+.food-info h3 { font-size: 17px; }
+
+.stars {
+    color: #ffad00;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 13px;
+}
+
+.price {
+    color: var(--orange);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.add-btn {
+    background: var(--orange);
+    color: white;
+    border: 0;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.add-btn:hover { transform: scale(1.08); }
+
+/* OFFER */
+
+.offer {
+    background: linear-gradient(110deg,#e94317,#ff8a35);
+    color: white;
+    padding: 65px 0;
+    overflow: hidden;
+}
+
+.offer-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.offer h2 {
+    font-size: clamp(30px,4vw,48px);
+    margin: 12px 0;
+}
+
+.offer p { line-height: 1.8; }
+
+.offer button {
+    background: white;
+    color: var(--orange);
+    border: 0;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.offer button:hover { transform: scale(1.1); }
+
+.offer-emoji {
+    font-size: 130px;
+    animation: float 3s infinite ease-in-out;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-grid img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-text h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.about-text p {
+    color: #777;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.about-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    font-weight: 600;
+}
+
+/* STATS */
+
+.stats {
+    background: #272727;
+    color: white;
+    padding: 55px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stat h2 {
+    color: #ff7043;
+    font-size: 38px;
+}
+
+.stat p { color: #ccc; }
+
+/* REVIEWS */
+
+.reviews { background: white; }
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.review {
+    background: #fff8f0;
+    padding: 27px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.review:hover { transform: translateY(-8px); }
+
+.review .stars { font-size: 18px; }
+
+.review p {
+    color: #666;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.customer {
+    font-weight: 700;
+    color: var(--orange);
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    background: #ffe4d0;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.newsletter h2 { font-size: 32px; }
+
+.newsletter p {
+    color: #666;
+    margin: 12px 0 25px;
+}
+
+.newsletter form {
+    display: flex;
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    border-radius: 30px;
+    padding: 5px;
+}
+
+.newsletter input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    padding: 12px 17px;
+    border-radius: 30px;
+}
+
+.newsletter button {
+    background: var(--orange);
+    color: white;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 30px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+.contact-card div { font-size: 35px; }
+.contact-card h3 { margin: 10px 0; }
+.contact-card p { color: #777; }
+
+/* FOOTER */
+
+footer {
+    background: #1c1c1c;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+
+footer h3 {
+    color: #ff7043;
+    margin-bottom: 15px;
+}
+
+footer p, footer a {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 2;
+}
+
+footer a { display: block; }
+footer a:hover { color: white; }
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #444;
+    margin-top: 35px;
+    padding-top: 20px;
+    color: #aaa;
+}
+
+/* CART PANEL */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: min(400px,100%);
+    height: 100vh;
+    background: white;
+    z-index: 2000;
+    padding: 25px;
+    box-shadow: -5px 0 25px #0002;
+    transition: .4s;
+    overflow-y: auto;
+}
+
+.cart-panel.open { right: 0; }
+
+.cart-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.close-cart {
+    border: 0;
+    background: none;
+    font-size: 25px;
+}
+
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    gap: 10px;
+}
+
+.cart-row button {
+    border: 0;
+    background: #ffe5d9;
+    color: #d94320;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.cart-total {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.checkout {
+    background: var(--orange);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 25px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    z-index: 1500;
+    display: none;
+}
+
+.overlay.active { display: block; }
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,100px);
+    background: #222;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    z-index: 3000;
+    transition: .4s;
+}
+
+.toast.show { transform: translate(-50%,0); }
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .food-grid { grid-template-columns: repeat(2,1fr); }
+    .categories { grid-template-columns: repeat(2,1fr); }
+    .feature-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:750px) {
+    .menu-toggle { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px 7%;
+        box-shadow: 0 10px 15px #0001;
+    }
+
+    .nav-links.active { display: flex; }
+
+    .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero { padding: 130px 0 60px; }
+
+    .hero-image img { height: 320px; }
+
+    .offer-grid { flex-direction: column; text-align: center; }
+
+    .review-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+
+    .footer-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .about-text h2 { font-size: 30px; }
+}
+
+@media(max-width:450px) {
+    .food-grid { grid-template-columns: 1fr; }
+    .categories { grid-template-columns: repeat(2,1fr); }
+    .hero h1 { font-size: 38px; }
+    .secondary-btn { display: inline-block; margin: 12px 0 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<div class="container navbar">
+
+    <a href="#home" class="logo">🍔 TASTY <span>BITES</span></a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <button class="cart-button" onclick="openCart()">
+            🛒 Cart <span id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+    <div class="hero-content">
+        <span class="tag">WELCOME TO TASTY BITES</span>
+
+        <h1>Enjoy Your <span>Favorite</span> Delicious Food!</h1>
+
+        <p>
+            Discover the best food in town. Fresh ingredients,
+            amazing flavors and unforgettable moments.
+            Your happiness is our recipe!
+        </p>
+
+        <button class="primary-btn"
+        onclick="document.getElementById('menu').scrollIntoView()">
+            Explore Menu →
+        </button>
+
+        <a href="#about" class="secondary-btn">Learn More</a>
+    </div>
+
+    <div class="hero-image">
+        <div class="floating f1">🍕</div>
+        <div class="floating f2">🍟</div>
+        <div class="floating f3">🍔</div>
+
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"
+        alt="Delicious food">
+    </div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+<div class="container feature-grid">
+
+    <div class="feature">
+        <div class="feature-icon">🥗</div>
+        <h3>Fresh Food</h3>
+        <p>Fresh ingredients every day</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h3>Fast Delivery</h3>
+        <p>Quick and easy delivery</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">👨‍🍳</div>
+        <h3>Expert Chefs</h3>
+        <p>Made with love and care</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">⭐</div>
+        <h3>Best Quality</h3>
+        <p>Quality is our priority</p>
+    </div>
+
+</div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+<div class="container">
+
+    <div class="section-title">
+        <small>OUR CATEGORIES</small>
+        <h2>Explore Food Categories</h2>
+        <p>Choose your favorite food category</p>
+    </div>
+
+    <div class="categories">
+
+        <div class="category" onclick="filterFood('Breakfast')">
+            <div class="emoji">🥞</div>
+            <h3>Breakfast</h3>
+        </div>
+
+        <div class="category" onclick="filterFood('Lunch')">
+            <div class="emoji">🍛</div>
+            <h3>Lunch</h3>
+        </div>
+
+        <div class="category" onclick="filterFood('Dinner')">
+            <div class="emoji">🍗</div>
+            <h3>Dinner</h3>
+        </div>
+
+        <div class="category" onclick="filterFood('Dessert')">
+            <div class="emoji">🍰</div>
+            <h3>Desserts</h3>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- MENU -->
+
+<section class="section menu-section" id="menu">
+<div class="container">
+
+    <div class="section-title">
+        <small>POPULAR DISHES</small>
+        <h2>Our Delicious Food Menu</h2>
+        <p>Freshly prepared just for you</p>
+    </div>
+
+    <input type="text" class="search-box"
+    id="searchInput" placeholder="🔍 Search your favorite food..."
+    oninput="searchFood()">
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterFood('All',this)">All</button>
+        <button class="filter-btn" onclick="filterFood('Breakfast',this)">Breakfast</button>
+        <button class="filter-btn" onclick="filterFood('Lunch',this)">Lunch</button>
+        <button class="filter-btn" onclick="filterFood('Dinner',this)">Dinner</button>
+        <button class="filter-btn" onclick="filterFood('Dessert',this)">Dessert</button>
+    </div>
+
+    <div class="food-grid" id="foodGrid">
+
+        <div class="food-card" data-name="Cheese Burger" data-category="Dinner">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+            </div>
+            <div class="food-info">
+                <h3>Cheese Burger</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹120</span>
+                    <button class="add-btn" onclick="addToCart('Cheese Burger',120)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Italian Pizza" data-category="Dinner">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+            </div>
+            <div class="food-info">
+                <h3>Italian Pizza</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹250</span>
+                    <button class="add-btn" onclick="addToCart('Italian Pizza',250)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Chicken Biryani" data-category="Lunch">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500" alt="Biryani">
+            </div>
+            <div class="food-info">
+                <h3>Chicken Biryani</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹180</span>
+                    <button class="add-btn" onclick="addToCart('Chicken Biryani',180)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Sandwich" data-category="Breakfast">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="Sandwich">
+            </div>
+            <div class="food-info">
+                <h3>Sandwich</h3>
+                <div class="stars">★★★★☆</div>
+                <div class="food-bottom">
+                    <span class="price">₹90</span>
+                    <button class="add-btn" onclick="addToCart('Sandwich',90)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Pancakes" data-category="Breakfast">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=500" alt="Pancakes">
+            </div>
+            <div class="food-info">
+                <h3>Sweet Pancakes</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹110</span>
+                    <button class="add-btn" onclick="addToCart('Sweet Pancakes',110)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="French Fries" data-category="Dinner">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Fries">
+            </div>
+            <div class="food-info">
+                <h3>French Fries</h3>
+                <div class="stars">★★★★☆</div>
+                <div class="food-bottom">
+                    <span class="price">₹80</span>
+                    <button class="add-btn" onclick="addToCart('French Fries',80)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Chocolate Cake" data-category="Dessert">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" alt="Cake">
+            </div>
+            <div class="food-info">
+                <h3>Chocolate Cake</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹150</span>
+                    <button class="add-btn" onclick="addToCart('Chocolate Cake',150)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Ice Cream" data-category="Dessert">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" alt="Ice Cream">
+            </div>
+            <div class="food-info">
+                <h3>Ice Cream</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹70</span>
+                    <button class="add-btn" onclick="addToCart('Ice Cream',70)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Grilled Chicken" data-category="Dinner">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500" alt="Chicken">
+            </div>
+            <div class="food-info">
+                <h3>Grilled Chicken</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹220</span>
+                    <button class="add-btn" onclick="addToCart('Grilled Chicken',220)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Pasta" data-category="Lunch">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500" alt="Pasta">
+            </div>
+            <div class="food-info">
+                <h3>Italian Pasta</h3>
+                <div class="stars">★★★★☆</div>
+                <div class="food-bottom">
+                    <span class="price">₹160</span>
+                    <button class="add-btn" onclick="addToCart('Italian Pasta',160)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Veg Salad" data-category="Lunch">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Salad">
+            </div>
+            <div class="food-info">
+                <h3>Fresh Veg Salad</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹100</span>
+                    <button class="add-btn" onclick="addToCart('Fresh Veg Salad',100)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-card" data-name="Chocolate Donut" data-category="Dessert">
+            <div class="food-img">
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Donut">
+            </div>
+            <div class="food-info">
+                <h3>Chocolate Donut</h3>
+                <div class="stars">★★★★★</div>
+                <div class="food-bottom">
+                    <span class="price">₹60</span>
+                    <button class="add-btn" onclick="addToCart('Chocolate Donut',60)">+ Add</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- OFFER -->
+
+<section class="offer">
+<div class="container offer-grid">
+
+    <div>
+        <small>LIMITED TIME OFFER</small>
+        <h2>Get 20% OFF on Your First Order!</h2>
+        <p>Enjoy delicious food with special savings.<br>
+        Use code: <b>WELCOME20</b></p>
+        <button onclick="document.getElementById('menu').scrollIntoView()">
+            Order Today →
+        </button>
+    </div>
+
+    <div class="offer-emoji">🍔</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+<div class="container about-grid">
+
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900"
+    alt="Restaurant interior">
+
+    <div class="about-text">
+        <small class="tag">ABOUT OUR RESTAURANT</small>
+        <h2>We Serve Delicious Food With Love</h2>
+
+        <p>
+            Tasty Bites is a place where great taste meets
+            quality. We prepare delicious meals using fresh
+            ingredients and serve them with care.
+        </p>
+
+        <div class="about-points">
+            <span>✓ Fresh Ingredients</span>
+            <span>✓ Friendly Service</span>
+            <span>✓ Expert Chefs</span>
+            <span>✓ Great Taste</span>
+        </div>
+
+        <br>
+        <a href="#contact" class="primary-btn">Contact Us</a>
+    </div>
+
+</div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+<div class="container stats-grid">
+
+    <div class="stat">
+        <h2>500+</h2>
+        <p>Happy Customers</p>
+    </div>
+
+    <div class="stat">
+        <h2>25+</h2>
+        <p>Food Varieties</p>
+    </div>
+
+    <div class="stat">
+        <h2>10+</h2>
+        <p>Expert Chefs</p>
+    </div>
+
+    <div class="stat">
+        <h2>5★</h2>
+        <p>Customer Rating</p>
+    </div>
+
+</div>
+</section>
+
+<!-- REVIEWS -->
+
+<section class="section reviews" id="reviews">
+<div class="container">
+
+    <div class="section-title">
+        <small>CUSTOMER REVIEWS</small>
+        <h2>What Our Customers Say</h2>
+        <p>Our customers make us happy every day</p>
+    </div>
+
+    <div class="review-grid">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Amazing food and excellent service. The burger was delicious!"</p>
+            <div class="customer">👨 Rahul Kumar</div>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Very tasty biryani. Great quality and beautiful presentation."</p>
+            <div class="customer">👩 Priya</div>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Loved the food and the restaurant experience. Will visit again!"</p>
+            <div class="customer">👨 Arun</div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+    <h2>Subscribe For Special Offers!</h2>
+    <p>Get updates about new dishes and exclusive discounts.</p>
+
+    <form onsubmit="subscribe(event)">
+        <input type="email" id="email"
+        placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+    </form>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+<div class="container">
+
+    <div class="section-title">
+        <small>GET IN TOUCH</small>
+        <h2>Contact Our Restaurant</h2>
+        <p>We are always happy to hear from you</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <div>📍</div>
+            <h3>Our Address</h3>
+            <p>Tamil Nadu, India</p>
+        </div>
+
+        <div class="contact-card">
+            <div>📞</div>
+            <h3>Phone Number</h3>
+            <p>9876543210</p>
+        </div>
+
+        <div class="contact-card">
+            <div>📧</div>
+            <h3>Email Address</h3>
+            <p>tastybites@gmail.com</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>🍔 TASTY BITES</h3>
+            <p>
+                Delicious food, fresh ingredients and
+                unforgettable moments. Thank you for
+                choosing Tasty Bites!
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#menu">Our Menu</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div>
+            <h3>Opening Hours</h3>
+            <p>Monday - Friday: 9 AM - 10 PM</p>
+            <p>Saturday - Sunday: 10 AM - 11 PM</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Tasty Bites. All Rights Reserved.
+    </div>
+
+</div>
+</footer>
+
+<!-- CART SIDEBAR -->
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-head">
+        <h2>🛒 Your Cart</h2>
+        <button class="close-cart" onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems">
+        Your cart is empty.
+    </div>
+
+    <div class="cart-total">
+        Total: ₹<span id="cartTotal">0</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        Place Order
+    </button>
+
+</div>
+
+<div class="toast" id="toast">Added to cart!</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let cart = [];
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+// FILTER FOOD
+
+function filterFood(category, button) {
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if(button) button.classList.add("active");
+
+    const cards = document.querySelectorAll(".food-card");
+
+    cards.forEach(card => {
+        const match = category === "All" ||
+        card.dataset.category === category;
+
+        card.style.display = match ? "block" : "none";
+    });
+
+    document.getElementById("searchInput").value = "";
+
+    revealCards();
+    document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+
+// SEARCH
+
+function searchFood() {
+
+    const value = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".food-card").forEach(card => {
+
+        const name = card.dataset.name.toLowerCase();
+
+        card.style.display = name.includes(value) ? "block" : "none";
+
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+}
+
+// ADD TO CART
+
+function addToCart(name, price) {
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing) {
+        existing.qty++;
+    } else {
+        cart.push({name, price, qty:1});
+    }
+
+    updateCart();
+    showToast(name + " added to cart!");
+
+}
+
+// UPDATE CART
+
+function updateCart() {
+
+    const container = document.getElementById("cartItems");
+
+    container.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    if(cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach((item,index) => {
+
+        total += item.price * item.qty;
+        count += item.qty;
+
+        container.innerHTML += `
+            <div class="cart-row">
+                <div>
+                    <b>${item.name}</b>
+                    <p>₹${item.price} × ${item.qty}</p>
+                </div>
+
+                <div>
+                    <button onclick="changeQty(${index},-1)">−</button>
+                    ${item.qty}
+                    <button onclick="changeQty(${index},1)">+</button>
+                </div>
+            </div>
+        `;
+
+    });
+
+    document.getElementById("cartTotal").innerText = total;
+    document.getElementById("cartCount").innerText = count;
+
+}
+
+// QUANTITY
+
+function changeQty(index, amount) {
+
+    cart[index].qty += amount;
+
+    if(cart[index].qty <= 0) {
+        cart.splice(index,1);
+    }
+
+    updateCart();
+
+}
+
+// OPEN CART
+
+function openCart() {
+
+    document.getElementById("cartPanel").classList.add("open");
+    document.getElementById("overlay").classList.add("active");
+
+}
+
+function closeCart() {
+
+    document.getElementById("cartPanel").classList.remove("open");
+    document.getElementById("overlay").classList.remove("active");
+
+}
+
+// CHECKOUT
+
+function checkout() {
+
+    if(cart.length === 0) {
+        showToast("Please add food to your cart!");
+        return;
+    }
+
+    let total = cart.reduce((sum,item) =>
+        sum + item.price * item.qty,0);
+
+    alert("Thank you for choosing Tasty Bites!\nYour total is ₹" + total);
+
+    cart = [];
+    updateCart();
+    closeCart();
+
+}
+
+// TOAST MESSAGE
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.innerText = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    },2200);
+
+}
+
+// NEWSLETTER DEMO
+
+function subscribe(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+
+    alert("Thank you for subscribing: " + email);
+
+    event.target.reset();
+
+}
+
+// SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+},{threshold:0.12});
+
+function revealCards() {
+
+    document.querySelectorAll(".food-card").forEach(card => {
+
+        if(card.style.display !== "none") {
+            card.classList.remove("show");
+            observer.observe(card);
+        }
+
+    });
+
+}
+
+revealCards();
+
+</script>
+
+</body>
+</html>
